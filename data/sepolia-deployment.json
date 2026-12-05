@@ -1,0 +1,20 @@
+{
+  "chain": "sepolia",
+  "tokenA": "0xbf9d1c80698bef688c0835bfb5b77f3218c71480",
+  "tokenB": "0xc5ef2a9e30d977c90a5a82ba23386aa52573f910",
+  "symbolA": "PTA",
+  "symbolB": "PTB",
+  "pool": "0x479d0c46bC86d8ED224D8F03C89b0684AC60f975",
+  "fee": 3000,
+  "referencePrice": 2,
+  "agent": "0x3bB71b4A95f3E776B595109F0e7Cd8AF2c1E674e",
+  "createdAt": "2026-12-05T02:22:03.306Z",
+  "txs": {
+    "createPool": "0xd07a6042f31d68f3845e08a4b9eed943bce7ff153b6fe1caa92212160c9695f2",
+    "initialize": "0x789ead94136d49d5d9b47837c97bc8ea29f00fe7b984feb9e7a8b73065823b22",
+    "mint": "0xa24ee18899b4eb97bcdb94438bf030700983b5aaea27e0043d7fe12f0961bc1c"
+  },
+  "referencePair": "WETH/USDC",
+  "referenceFee": 500,
+  "refPairPriceAtSetup": 1396.0826739391446
+}
