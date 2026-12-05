@@ -1,0 +1,59 @@
+{
+  "pools": {
+    "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640": {
+      "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+      "pair": "WETH/USDC",
+      "base": "WETH",
+      "quote": "USDC",
+      "fee": 500,
+      "price": 1390.2272544492048,
+      "tick": 203948,
+      "liquidity": "618256330736641785"
+    },
+    "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8": {
+      "pool": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8",
+      "pair": "WETH/USDC",
+      "base": "WETH",
+      "quote": "USDC",
+      "fee": 3000,
+      "price": 1391.0069317782657,
+      "tick": 203942,
+      "liquidity": "3562576758618708928"
+    },
+    "0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36": {
+      "pool": "0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36",
+      "pair": "WETH/USDT",
+      "base": "WETH",
+      "quote": "USDT",
+      "fee": 3000,
+      "price": 1392.8237421704753,
+      "tick": -203930,
+      "liquidity": "747211261903647231"
+    },
+    "0xCBCdF9626bC03E24f779434178A73a0B4bad62eD": {
+      "pool": "0xCBCdF9626bC03E24f779434178A73a0B4bad62eD",
+      "pair": "WBTC/WETH",
+      "base": "WBTC",
+      "quote": "WETH",
+      "fee": 3000,
+      "price": 31.61618975257562,
+      "tick": 264808,
+      "liquidity": "36393246481383428"
+    },
+    "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8": {
+      "pool": "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8",
+      "pair": "WETH/DAI",
+      "base": "WETH",
+      "quote": "DAI",
+      "fee": 3000,
+      "price": 1391.7962602781502,
+      "tick": -72388,
+      "liquidity": "68322585479111124370995"
+    }
+  },
+  "lastBlock": "26561416",
+  "updatedAt": "2026-12-05T03:55:47.272Z",
+  "briefCount": 9,
+  "latestBriefHash": "0x858e5cc82deaf3bb10966cf66fb762153cc4c49bb28eddc95b8a63457c2c9e13",
+  "ensName": null
+}

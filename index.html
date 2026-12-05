@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolWatch — an autonomous Uniswap watcher agent</title>
+<style>
+  :root { --bg:#0b0e14; --card:#131824; --line:#232b3d; --txt:#e6ebf4; --dim:#8b96ab; --acc:#4cc38a; --warn:#e5a13d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-system, system-ui, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding: 28px 20px 8px; max-width: 980px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 30px; }
+  h1 .tag { color: var(--acc); }
+  .sub { color: var(--dim); max-width: 720px; line-height: 1.5; }
+  main { max-width: 980px; margin: 0 auto; padding: 12px 20px 48px; }
+  h2 { font-size: 18px; margin: 28px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .pair { font-weight: 700; font-size: 17px; }
+  .fee { color: var(--dim); font-size: 12px; border: 1px solid var(--line); border-radius: 20px; padding: 2px 8px; margin-left: 6px; }
+  .price { font-size: 24px; margin: 8px 0 2px; }
+  .meta { color: var(--dim); font-size: 13px; line-height: 1.6; word-break: break-all; }
+  .brief { border-left: 3px solid var(--acc); }
+  .brief.action { border-left-color: var(--warn); }
+  .brief h3 { margin: 0 0 4px; font-size: 16px; }
+  .brief .when { color: var(--dim); font-size: 12px; }
+  .brief p { margin: 8px 0; line-height: 1.55; }
+  .hash { font-family: ui-monospace, monospace; font-size: 12px; color: var(--dim); word-break: break-all; }
+  .badge { display:inline-block; font-size: 12px; padding: 2px 10px; border-radius: 20px; border: 1px solid var(--line); }
+  .ok { color: var(--acc); border-color: var(--acc); }
+  .bad { color: var(--warn); border-color: var(--warn); }
+  a { color: #7ab8ff; }
+  .kv { display:grid; grid-template-columns: 170px 1fr; gap: 4px 12px; font-size: 14px; }
+  .kv dt { color: var(--dim); } .kv dd { margin: 0; word-break: break-all; }
+  footer { color: var(--dim); font-size: 13px; max-width: 980px; margin: 0 auto; padding: 0 20px 32px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PoolWatch <span class="tag">— an autonomous Uniswap watcher agent</span></h1>
+  <p class="sub">PoolWatch watches Uniswap v3 pools around the clock. When a price moves, liquidity shifts,
+  or a new pool appears, it writes a plain-language brief — every number computed from raw chain data.
+  On Sepolia it goes one step further: it trades its own test pool back toward its reference price and
+  publishes proof of every brief and every action to its ENS name, so anyone can verify what it did.</p>
+  <p class="sub" id="updated"></p>
+</header>
+<main>
+  <h2>Agent identity (live from ENS, Sepolia)</h2>
+  <div class="card">
+    <dl class="kv" id="ens-card"><dt>Status</dt><dd>Resolving…</dd></dl>
+    <p id="ens-verify"></p>
+  </div>
+
+  <h2>Watched pools (Ethereum mainnet)</h2>
+  <div class="grid" id="pools"></div>
+
+  <h2>Brief ledger</h2>
+  <div id="briefs"></div>
+</main>
+<footer>
+  Built for ETHGlobal Agentic Markets (Dec 2026). Market data: Uniswap v3 on Ethereum mainnet via public RPC.
+  Actions: Uniswap v3 on Sepolia testnet with worthless test tokens — no real funds are ever touched.
+  Brief hashes are keccak256 of the brief contents; the latest hash is anchored in the agent's ENS text records.
+</footer>
+
+<script>
+// ---------- data ----------
+let state = null, briefs = [];
+async function loadData() {
+  try { state = await (await fetch('data/state.json')).json(); } catch (e) { state = null; }
+  try { briefs = await (await fetch('data/briefs.json')).json(); } catch (e) { briefs = []; }
+  render();
+}
+function fmtPrice(x) { return x >= 100 ? x.toFixed(2) : x >= 1 ? x.toFixed(4) : x.toPrecision(4); }
+function render() {
+  if (state) {
+    document.getElementById('updated').textContent =
+      `Last watch cycle: ${new Date(state.updatedAt).toUTCString()} · mainnet block ${state.lastBlock} · ${state.briefCount} briefs so far.`;
+    document.getElementById('pools').innerHTML = Object.values(state.pools).map(p => `
+      <div class="card">
+        <span class="pair">${p.pair}</span><span class="fee">${(p.fee/10000).toFixed(2)}% fee</span>
+        <div class="price">${fmtPrice(p.price)} <small>${p.quote} per ${p.base}</small></div>
+        <div class="meta">tick ${p.tick} · in-range liquidity ${Number(p.liquidity).toExponential(3)}<br>
+        pool <a href="https://etherscan.io/address/${p.pool}" target="_blank" rel="noopener">${p.pool.slice(0,10)}…</a></div>
+      </div>`).join('');
+  }
+  document.getElementById('briefs').innerHTML = briefs.slice().reverse().map(b => `
+    <div class="card brief ${b.kind === 'agent-action' ? 'action' : ''}" style="margin-bottom:10px">
+      <span class="when">${new Date(b.ts).toUTCString()} · ${b.id} · ${b.kind}</span>
+      <h3>${b.headline}</h3>
+      <p>${b.body}</p>
+      <div class="hash">keccak256 ${b.hash}</div>
+    </div>`).join('') || '<p class="sub">No briefs yet — the first events will appear here.</p>';
+  resolveEns();
+}
+
+// ---------- minimal keccak-256 (BigInt lanes) + namehash ----------
+const MASK = (1n << 64n) - 1n;
+const RC = [0x1n,0x8082n,0x800000000000808an,0x8000000080008000n,0x808bn,0x80000001n,0x8000000080008081n,0x8000000000008009n,0x8an,0x88n,0x80008009n,0x8000000an,0x8000808bn,0x800000000000008bn,0x8000000000008089n,0x8000000000008003n,0x8000000000008002n,0x8000000000000080n,0x800an,0x800000008000000an,0x8000000080008081n,0x8000000000008080n,0x80000001n,0x8000000080008008n];
+const R = [[0,36,3,41,18],[1,44,10,45,2],[62,6,43,15,61],[28,55,25,21,56],[27,20,39,8,14]];
+const rot = (v, n) => { n = BigInt(n); return n === 0n ? v : ((v << n) | (v >> (64n - n))) & MASK; };
+function keccakF(s) {
+  for (let round = 0; round < 24; round++) {
+    const C = [], D = [], B = new Array(25);
+    for (let x = 0; x < 5; x++) C[x] = s[x] ^ s[x+5] ^ s[x+10] ^ s[x+15] ^ s[x+20];
+    for (let x = 0; x < 5; x++) D[x] = C[(x+4)%5] ^ rot(C[(x+1)%5], 1);
+    for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) s[x+5*y] ^= D[x];
+    for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) B[y + 5*((2*x + 3*y) % 5)] = rot(s[x+5*y], R[x][y]);
+    for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) s[x+5*y] = B[x+5*y] ^ ((~B[(x+1)%5 + 5*y]) & B[(x+2)%5 + 5*y]);
+    s[0] ^= RC[round];
+  }
+}
+function keccak256(bytes) {
+  const rate = 136, s = new Array(25).fill(0n);
+  const padded = Array.from(bytes); padded.push(0x01);
+  while (padded.length % rate !== rate - 1) padded.push(0);
+  padded.push(0x80);
+  for (let off = 0; off < padded.length; off += rate) {
+    for (let i = 0; i < rate / 8; i++) { let lane = 0n; for (let j = 0; j < 8; j++) lane |= BigInt(padded[off + i*8 + j]) << BigInt(8 * j); s[i] ^= lane; }
+    keccakF(s);
+  }
+  const out = [];
+  for (let i = 0; i < 4; i++) { let lane = s[i]; for (let j = 0; j < 8; j++) { out.push(Number(lane & 0xffn)); lane >>= 8n; } }
+  return out;
+}
+const utf8 = (str) => Array.from(new TextEncoder().encode(str));
+const hexOf = (bytes) => '0x' + bytes.map(b => b.toString(16).padStart(2, '0')).join('');
+function namehash(name) {
+  let node = new Array(32).fill(0);
+  if (!name) return node;
+  const labels = name.split('.');
+  for (let i = labels.length - 1; i >= 0; i--) node = keccak256(node.concat(keccak256(utf8(labels[i]))));
+  return node;
+}
+
+// ---------- ENS resolution over raw JSON-RPC (Sepolia) ----------
+const SEPOLIA_RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
+const REGISTRY = '0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e';
+async function ethCall(to, data) {
+  const res = await fetch(SEPOLIA_RPC, { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) });
+  const json = await res.json();
+  if (json.error) throw new Error(json.error.message);
+  return json.result;
+}
+const encBytes32 = (bytes) => bytes.map(b => b.toString(16).padStart(2, '0')).join('');
+function encString(str) {
+  const b = utf8(str);
+  const len = b.length.toString(16).padStart(64, '0');
+  const data = b.map(x => x.toString(16).padStart(2, '0')).join('').padEnd(Math.ceil(b.length / 32) * 64 || 64, '0');
+  return len + data;
+}
+function decString(hex) {
+  const raw = hex.slice(2);
+  const len = parseInt(raw.slice(64, 128), 16);
+  const bytes = [];
+  for (let i = 0; i < len; i++) bytes.push(parseInt(raw.slice(128 + i * 2, 130 + i * 2), 16));
+  return new TextDecoder().decode(new Uint8Array(bytes));
+}
+function decAddress(hex) { return '0x' + hex.slice(2).slice(24); }
+
+const V2_REGISTRY = '0xd4ebcbbdf463c9c45784603db0ddd499bc44a8b4';
+const selectorOf = (sig) => hexOf(keccak256(utf8(sig)).slice(0, 4)).slice(2);
+async function v2Resolver(name) {
+  // ENSv2: a 2LD's resolver is looked up by label in the v2 ETHRegistry.
+  const parts = name.split('.');
+  if (parts.length !== 2 || parts[1] !== 'eth') return null;
+  const data = selectorOf('getResolver(string)') + (32).toString(16).padStart(64, '0') + encString(parts[0]);
+  return decAddress(await ethCall(V2_REGISTRY, '0x' + data));
+}
+
+async function resolveEns() {
+  const card = document.getElementById('ens-card');
+  const verify = document.getElementById('ens-verify');
+  const name = state && state.ensName;
+  if (!name) { card.innerHTML = '<dt>Status</dt><dd>The agent\'s ENS name is not configured in this deployment yet.</dd>'; return; }
+  try {
+    const node = namehash(name);
+    let resolver = decAddress(await ethCall(REGISTRY, '0x0178b8bf' + encBytes32(node)));
+    if (/^0x0{40}$/.test(resolver)) resolver = await v2Resolver(name);
+    if (!/^0x0{40}$/.test(resolver)) {
+      const getText = async (key) => decString(await ethCall(resolver, '0x59d1d43c' + encBytes32(node) + (64).toString(16).padStart(64, '0') + encString(key)));
+      const [address, description, url, latestHash, briefCount, lastTx] = await Promise.all([
+        ethCall(resolver, '0x3b3b57de' + encBytes32(node)).then(decAddress),
+        getText('description'), getText('url'),
+        getText('poolwatch.latest.hash'), getText('poolwatch.briefs.count'), getText('poolwatch.lastaction.tx'),
+      ]);
+      card.innerHTML = `
+        <dt>Name</dt><dd>${name}</dd>
+        <dt>Agent address</dt><dd>${address}</dd>
+        <dt>Description</dt><dd>${description || '—'}</dd>
+        <dt>Dashboard</dt><dd>${url ? `<a href="${url}">${url}</a>` : '—'}</dd>
+        <dt>Briefs published</dt><dd>${briefCount || '0'}</dd>
+        <dt>Latest brief hash</dt><dd class="hash">${latestHash || '—'}</dd>
+        <dt>Last action tx</dt><dd>${lastTx ? `<a href="https://sepolia.etherscan.io/tx/${lastTx}">${lastTx}</a>` : '—'}</dd>`;
+      const ledgerHash = briefs.length ? briefs[briefs.length - 1].hash : null;
+      if (ledgerHash && latestHash) {
+        verify.innerHTML = latestHash.toLowerCase() === ledgerHash.toLowerCase()
+          ? '<span class="badge ok">✓ verified — the ENS record matches the latest brief in this ledger</span>'
+          : '<span class="badge bad">ENS record does not match the ledger yet (publication may be pending)</span>';
+      }
+    } else {
+      card.innerHTML = `<dt>Name</dt><dd>${name}</dd><dt>Status</dt><dd>No resolver set yet — registration pending.</dd>`;
+    }
+  } catch (e) {
+    card.innerHTML = `<dt>Name</dt><dd>${name}</dd><dt>Status</dt><dd>Could not resolve from this browser (${e.message}).</dd>`;
+  }
+}
+loadData();
+</script>
+</body>
+</html>
