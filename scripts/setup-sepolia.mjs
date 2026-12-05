@@ -69,7 +69,7 @@ async function main() {
   // Create + initialize the pool.
   const createHash = await wallet.writeContract({
     address: UNISWAP.factory, abi: FACTORY_ABI_PLACEHOLDER, functionName: 'createPool',
-    args: [tokenA, tokenB, FEE], gas: 6000000n, // createPool deploys a whole pool contract (~4.5M gas)
+    args: [tokenA, tokenB, FEE], // no explicit gas cap: live Sepolia needs far more than the fork suggested (eth_estimateGas ~34.9M, 5 Dec) - let viem estimate
   });
   const createReceipt = await pub.waitForTransactionReceipt({ hash: createHash });
   if (createReceipt.status !== 'success') throw new Error(`createPool reverted (tx ${createHash})`);
@@ -136,8 +136,8 @@ async function main() {
       amount0Min: 0n, amount1Min: 0n, recipient: agent,
       deadline: BigInt(Math.floor(Date.now() / 1000) + 3600),
     }],
-    // Explicit gas: fork-based gas estimation can under-report for mint.
-    gas: 1500000n,
+    // No explicit gas cap: the 1.5M fork-based cap ran out of gas on live
+    // Sepolia (mint tx 0xfea89207..., 5 Dec) - let viem estimate.
   });
   const mintReceipt = await pub.waitForTransactionReceipt({ hash: mintHash });
   if (mintReceipt.status !== 'success') throw new Error(`liquidity mint reverted (tx ${mintHash})`);
