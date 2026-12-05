@@ -1,0 +1,54 @@
+name: poolwatch-cycle
+
+# Runs the PoolWatch agent on a schedule. Generated output (pool state,
+# brief ledger, dashboard) is published to the `data` branch only - `main`
+# keeps a clean human commit history. GitHub Pages serves the dashboard
+# from the `data` branch.
+#
+# State continuity: the previous cycle's state + briefs live on the data
+# branch; they are copied into the working tree before the agent runs and
+# the updated site is copied back afterwards.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Restore previous state from the data branch
+        run: |
+          git fetch origin data || true
+          if git show-ref --verify --quiet refs/remotes/origin/data; then
+            git worktree add ../data-branch origin/data
+            mkdir -p site/data site/briefs
+            cp ../data-branch/data/*.json site/data/ 2>/dev/null || true
+            cp ../data-branch/briefs/*.md site/briefs/ 2>/dev/null || true
+          else
+            git worktree add --orphan -b data ../data-branch
+          fi
+      - name: Run one watch cycle
+        env:
+          AGENT_ENS_NAME: ${{ vars.AGENT_ENS_NAME }}
+        run: node src/agent.js cycle
+      - name: Publish site + data to the data branch
+        run: |
+          cp -r site/* ../data-branch/
+          cd ../data-branch
+          git config user.name "poolwatch-agent"
+          git config user.email "agent@poolwatch.local"
+          git add -A
+          git diff --cached --quiet || git commit -m "watch cycle $(date -u +%FT%TZ)"
+          git push origin data
