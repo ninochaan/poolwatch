@@ -51,4 +51,4 @@ jobs:
           git config user.email "agent@poolwatch.local"
           git add -A
           git diff --cached --quiet || git commit -m "watch cycle $(date -u +%FT%TZ)"
-          git push origin data
+          git push origin HEAD:data
