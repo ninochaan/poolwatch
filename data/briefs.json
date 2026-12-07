@@ -1001,5 +1001,159 @@
       "tickAfter": 265040
     },
     "hash": "0xb56bf5793184c4399d4b301ca8f5df4070c86aa17e6a14c9e2cedc2da8d9726d"
+  },
+  {
+    "id": "brief-0058",
+    "seq": 58,
+    "ts": "2026-12-07T10:08:49.916Z",
+    "kind": "price-move",
+    "pair": "WETH/USDC",
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "headline": "WETH/USDC rose 5.01% to 1500.53",
+    "body": "The WETH/USDC pool (fee tier 0.05%) rose from 1428.89 to 1500.53 USDC per WETH (+5.01%). Tick moved 203673 -> 203184. Pool: 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640.",
+    "facts": {
+      "priceBefore": 1428.8893330790904,
+      "priceAfter": 1500.5347415377203,
+      "changePct": 5.014062796888707,
+      "tickBefore": 203673,
+      "tickAfter": 203184
+    },
+    "hash": "0x439df497f2a73e812184d476d453bc6a023f3fd07bf227b06a49954c281a6a52"
+  },
+  {
+    "id": "brief-0059",
+    "seq": 59,
+    "ts": "2026-12-07T10:08:49.917Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/USDC",
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "headline": "WETH/USDC liquidity grew 68.00%",
+    "body": "Active liquidity in the WETH/USDC pool (fee tier 0.05%) grew +68.00%, from 777277783883613340 to 1305818792935506568 (raw in-range units). Pool: 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640.",
+    "facts": {
+      "liquidityBefore": "777277783883613340",
+      "liquidityAfter": "1305818792935506568",
+      "changePct": 67.998
+    },
+    "hash": "0xe0dbd14c47de59c777a6cdf9eea029de33c004adbc8927974cd472ec03805354"
+  },
+  {
+    "id": "brief-0060",
+    "seq": 60,
+    "ts": "2026-12-07T10:08:49.917Z",
+    "kind": "price-move",
+    "pair": "WETH/USDC",
+    "pool": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8",
+    "headline": "WETH/USDC rose 4.76% to 1500.93",
+    "body": "The WETH/USDC pool (fee tier 0.30%) rose from 1432.75 to 1500.93 USDC per WETH (+4.76%). Tick moved 203646 -> 203181. Pool: 0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8.",
+    "facts": {
+      "priceBefore": 1432.7477814731474,
+      "priceAfter": 1500.9281935205613,
+      "changePct": 4.75871698627312,
+      "tickBefore": 203646,
+      "tickAfter": 203181
+    },
+    "hash": "0x403859d2d45cfa55f1e0dc48e6dc0197040ca2faf013697ad6f658f8097e34dd"
+  },
+  {
+    "id": "brief-0061",
+    "seq": 61,
+    "ts": "2026-12-07T10:08:49.917Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/USDC",
+    "pool": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8",
+    "headline": "WETH/USDC liquidity grew 6.15%",
+    "body": "Active liquidity in the WETH/USDC pool (fee tier 0.30%) grew +6.15%, from 4232734708229531342 to 4493170988436812417 (raw in-range units). Pool: 0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8.",
+    "facts": {
+      "liquidityBefore": "4232734708229531342",
+      "liquidityAfter": "4493170988436812417",
+      "changePct": 6.152
+    },
+    "hash": "0x48422e78b8e3675f646e42a086933ec0681b92e51faee915760fcc55563762c0"
+  },
+  {
+    "id": "brief-0062",
+    "seq": 62,
+    "ts": "2026-12-07T10:08:49.917Z",
+    "kind": "price-move",
+    "pair": "WETH/USDT",
+    "pool": "0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36",
+    "headline": "WETH/USDT rose 4.72% to 1501.51",
+    "body": "The WETH/USDT pool (fee tier 0.30%) rose from 1433.82 to 1501.51 USDT per WETH (+4.72%). Tick moved -203640 -> -203179. Pool: 0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36.",
+    "facts": {
+      "priceBefore": 1433.8214643931815,
+      "priceAfter": 1501.5101838089586,
+      "changePct": 4.720861076272431,
+      "tickBefore": -203640,
+      "tickAfter": -203179
+    },
+    "hash": "0x676967dcd32a4fec9cf9f9f6511ce82cc22ebc58fc0f32d5f53566c41336a3f6"
+  },
+  {
+    "id": "brief-0063",
+    "seq": 63,
+    "ts": "2026-12-07T10:08:49.918Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/USDT",
+    "pool": "0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36",
+    "headline": "WETH/USDT liquidity grew 39.88%",
+    "body": "Active liquidity in the WETH/USDT pool (fee tier 0.30%) grew +39.88%, from 1206098498382639357 to 1687128708232648275 (raw in-range units). Pool: 0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36.",
+    "facts": {
+      "liquidityBefore": "1206098498382639357",
+      "liquidityAfter": "1687128708232648275",
+      "changePct": 39.883
+    },
+    "hash": "0xb9c9bb5f3ced4edcfe1d88d0a20faa6d26cf4dfa108f32eb3c18ceb16e8b0aef"
+  },
+  {
+    "id": "brief-0064",
+    "seq": 64,
+    "ts": "2026-12-07T10:08:49.918Z",
+    "kind": "price-move",
+    "pair": "WBTC/WETH",
+    "pool": "0xCBCdF9626bC03E24f779434178A73a0B4bad62eD",
+    "headline": "WBTC/WETH fell 0.88% to 32.0751",
+    "body": "The WBTC/WETH pool (fee tier 0.30%) fell from 32.3586 to 32.0751 WETH per WBTC (-0.88%). Tick moved 265040 -> 264952. Pool: 0xCBCdF9626bC03E24f779434178A73a0B4bad62eD.",
+    "facts": {
+      "priceBefore": 32.35859057455704,
+      "priceAfter": 32.07513461491341,
+      "changePct": -0.8759836402346531,
+      "tickBefore": 265040,
+      "tickAfter": 264952
+    },
+    "hash": "0x8988e36932a9814e14121519062378e129c5b3a7213eb5a1cbb3dba306b1612f"
+  },
+  {
+    "id": "brief-0065",
+    "seq": 65,
+    "ts": "2026-12-07T10:08:49.918Z",
+    "kind": "price-move",
+    "pair": "WETH/DAI",
+    "pool": "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8",
+    "headline": "WETH/DAI rose 4.77% to 1501.09",
+    "body": "The WETH/DAI pool (fee tier 0.30%) rose from 1432.75 to 1501.09 DAI per WETH (+4.77%). Tick moved -72678 -> -73144. Pool: 0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8.",
+    "facts": {
+      "priceBefore": 1432.7478234068083,
+      "priceAfter": 1501.0863134681636,
+      "changePct": 4.769750052654699,
+      "tickBefore": -72678,
+      "tickAfter": -73144
+    },
+    "hash": "0xf249b4e6f01a8e8d05847e81bbaa44583c654b0b142fa30b8d4463e978a3dd47"
+  },
+  {
+    "id": "brief-0066",
+    "seq": 66,
+    "ts": "2026-12-07T10:08:49.919Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/DAI",
+    "pool": "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8",
+    "headline": "WETH/DAI liquidity grew 34.03%",
+    "body": "Active liquidity in the WETH/DAI pool (fee tier 0.30%) grew +34.03%, from 73726574015598227724124 to 98813811643918178150984 (raw in-range units). Pool: 0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8.",
+    "facts": {
+      "liquidityBefore": "73726574015598227724124",
+      "liquidityAfter": "98813811643918178150984",
+      "changePct": 34.027
+    },
+    "hash": "0xbfd8f9f6d82c09368acf20a71318f3450e060911bcc5812d495231ecda34c7c8"
   }
 ]
