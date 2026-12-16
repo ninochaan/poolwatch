@@ -6,9 +6,9 @@
       "base": "WETH",
       "quote": "USDC",
       "fee": 500,
-      "price": 1363.6470444154377,
-      "tick": 204141,
-      "liquidity": "452000235961994943"
+      "price": 1351.87634733291,
+      "tick": 204227,
+      "liquidity": "407690711064107455"
     },
     "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8": {
       "pool": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8",
@@ -16,9 +16,9 @@
       "base": "WETH",
       "quote": "USDC",
       "fee": 3000,
-      "price": 1366.707750425259,
-      "tick": 204118,
-      "liquidity": "4862256111103328183"
+      "price": 1351.5454832199,
+      "tick": 204230,
+      "liquidity": "4494223286774201817"
     },
     "0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36": {
       "pool": "0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36",
@@ -26,9 +26,9 @@
       "base": "WETH",
       "quote": "USDT",
       "fee": 3000,
-      "price": 1367.9993415219637,
-      "tick": -204110,
-      "liquidity": "666714006512716203"
+      "price": 1352.5805957648754,
+      "tick": -204223,
+      "liquidity": "598511186327684109"
     },
     "0xCBCdF9626bC03E24f779434178A73a0B4bad62eD": {
       "pool": "0xCBCdF9626bC03E24f779434178A73a0B4bad62eD",
@@ -36,9 +36,9 @@
       "base": "WBTC",
       "quote": "WETH",
       "fee": 3000,
-      "price": 32.09479340915071,
-      "tick": 264958,
-      "liquidity": "41641529526136822"
+      "price": 32.425721112387926,
+      "tick": 265061,
+      "liquidity": "43318886148240894"
     },
     "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8": {
       "pool": "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8",
@@ -46,14 +46,14 @@
       "base": "WETH",
       "quote": "DAI",
       "fee": 3000,
-      "price": 1367.0046189666884,
-      "tick": -72208,
-      "liquidity": "69022702485186230310216"
+      "price": 1349.2463010428985,
+      "tick": -72077,
+      "liquidity": "69743058254559777459426"
     }
   },
-  "lastBlock": "26642369",
-  "updatedAt": "2026-12-16T10:44:58.482Z",
-  "briefCount": 155,
-  "latestBriefHash": "0xeaa9b66134f265e0e9f15400ffd7c38721a3f187631b6a64110cc9c34d6ee6ca",
+  "lastBlock": "26645173",
+  "updatedAt": "2026-12-16T20:07:23.113Z",
+  "briefCount": 163,
+  "latestBriefHash": "0x25127ac41763f49025532270ca931f062b3c792e2f5121ab797ae87069d8d92f",
   "ensName": "poolwatch-agent.eth"
 }
