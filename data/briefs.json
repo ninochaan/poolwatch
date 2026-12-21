@@ -5011,5 +5011,55 @@
       "tickAfter": -73270
     },
     "hash": "0x3dd8a8042c4cd5174ca70901bcb13cdd28ab3c91d1117e90307338418904a29e"
+  },
+  {
+    "id": "brief-0291",
+    "seq": 291,
+    "ts": "2026-12-21T08:17:09.751Z",
+    "kind": "price-move",
+    "pair": "WETH/USDC",
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "headline": "WETH/USDC fell 0.74% to 1506.78",
+    "body": "The WETH/USDC pool (fee tier 0.05%) fell from 1518.02 to 1506.78 USDC per WETH (-0.74%). Tick moved 203068 -> 203143. Pool: 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640.",
+    "facts": {
+      "priceBefore": 1518.0227097249176,
+      "priceAfter": 1506.779024528274,
+      "changePct": -0.7406796436320153,
+      "tickBefore": 203068,
+      "tickAfter": 203143
+    },
+    "hash": "0x18564b7f75c98a665774e320c8d6d8a539eb8bce70331d8f8e49403dd17ff7c8"
+  },
+  {
+    "id": "brief-0292",
+    "seq": 292,
+    "ts": "2026-12-21T08:17:09.752Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/USDC",
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "headline": "WETH/USDC liquidity shrank 5.55%",
+    "body": "Active liquidity in the WETH/USDC pool (fee tier 0.05%) shrank -5.55%, from 618651681949389973 to 584292675627584862 (raw in-range units). Pool: 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640.",
+    "facts": {
+      "liquidityBefore": "618651681949389973",
+      "liquidityAfter": "584292675627584862",
+      "changePct": -5.553
+    },
+    "hash": "0xe3f193c36230eb6689889e71dbbcf32d33e5888994de4188a0fd025a54c4b096"
+  },
+  {
+    "id": "brief-0293",
+    "seq": 293,
+    "ts": "2026-12-21T08:17:09.752Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/USDC",
+    "pool": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8",
+    "headline": "WETH/USDC liquidity grew 5.21%",
+    "body": "Active liquidity in the WETH/USDC pool (fee tier 0.30%) grew +5.21%, from 5083421921175236466 to 5348198202013193677 (raw in-range units). Pool: 0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8.",
+    "facts": {
+      "liquidityBefore": "5083421921175236466",
+      "liquidityAfter": "5348198202013193677",
+      "changePct": 5.208
+    },
+    "hash": "0x87c53862733a1f8624b3fb25fc9b38ae650288adf58c1408703bddfb722ce30b"
   }
 ]
