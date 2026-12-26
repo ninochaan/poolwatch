@@ -7043,5 +7043,21 @@
       "tickAfter": -73611
     },
     "hash": "0x3f71edca448763737b3a6720b9cb75b64464ab7eebe5f065b0053a5898334531"
+  },
+  {
+    "id": "brief-0408",
+    "seq": 408,
+    "ts": "2026-12-26T16:55:50.784Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/USDC",
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "headline": "WETH/USDC liquidity grew 17.98%",
+    "body": "Active liquidity in the WETH/USDC pool (fee tier 0.05%) grew +17.98%, from 1283713127676348509 to 1514480640214586277 (raw in-range units). Pool: 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640.",
+    "facts": {
+      "liquidityBefore": "1283713127676348509",
+      "liquidityAfter": "1514480640214586277",
+      "changePct": 17.976
+    },
+    "hash": "0xc809111af7ceb90be85ed33b707315f86837bf6672e2eb54a002efb0cc641e10"
   }
 ]
