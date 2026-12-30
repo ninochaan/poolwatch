@@ -8073,5 +8073,21 @@
       "changePct": -8.923
     },
     "hash": "0xf8861baa31459741fdafaca4b118ff06af0f3df325f1df2c05ddc427ebbc992f"
+  },
+  {
+    "id": "brief-0467",
+    "seq": 467,
+    "ts": "2026-12-30T21:45:31.349Z",
+    "kind": "liquidity-change",
+    "pair": "WBTC/WETH",
+    "pool": "0xCBCdF9626bC03E24f779434178A73a0B4bad62eD",
+    "headline": "WBTC/WETH liquidity grew 9.81%",
+    "body": "Active liquidity in the WBTC/WETH pool (fee tier 0.30%) grew +9.81%, from 55860146365935983 to 61340356697396022 (raw in-range units). Pool: 0xCBCdF9626bC03E24f779434178A73a0B4bad62eD.",
+    "facts": {
+      "liquidityBefore": "55860146365935983",
+      "liquidityAfter": "61340356697396022",
+      "changePct": 9.81
+    },
+    "hash": "0xfeb0027447f329d705176bdaf8a651ffe2573e0d3f95dc32be549525e7650c7e"
   }
 ]
