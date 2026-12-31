@@ -8089,5 +8089,93 @@
       "changePct": 9.81
     },
     "hash": "0xfeb0027447f329d705176bdaf8a651ffe2573e0d3f95dc32be549525e7650c7e"
+  },
+  {
+    "id": "brief-0468",
+    "seq": 468,
+    "ts": "2026-12-31T02:05:12.396Z",
+    "kind": "price-move",
+    "pair": "WETH/USDC",
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "headline": "WETH/USDC rose 3.96% to 1636.14",
+    "body": "The WETH/USDC pool (fee tier 0.05%) rose from 1573.78 to 1636.14 USDC per WETH (+3.96%). Tick moved 202707 -> 202319. Pool: 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640.",
+    "facts": {
+      "priceBefore": 1573.781049854182,
+      "priceAfter": 1636.1380898747634,
+      "changePct": 3.962243669559954,
+      "tickBefore": 202707,
+      "tickAfter": 202319
+    },
+    "hash": "0xa5884d1313ab4de6c267fc40c6dc69ebffc97f6a05aebbd8d8853cc0778591d3"
+  },
+  {
+    "id": "brief-0469",
+    "seq": 469,
+    "ts": "2026-12-31T02:05:12.397Z",
+    "kind": "price-move",
+    "pair": "WETH/USDC",
+    "pool": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8",
+    "headline": "WETH/USDC rose 4.29% to 1637.23",
+    "body": "The WETH/USDC pool (fee tier 0.30%) rose from 1569.88 to 1637.23 USDC per WETH (+4.29%). Tick moved 202732 -> 202312. Pool: 0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8.",
+    "facts": {
+      "priceBefore": 1569.8846873784266,
+      "priceAfter": 1637.2327574507945,
+      "changePct": 4.2900010818522825,
+      "tickBefore": 202732,
+      "tickAfter": 202312
+    },
+    "hash": "0x95818bdcedaef040027205cad1754dee7af9788fdc4644358e6894e0c0da690a"
+  },
+  {
+    "id": "brief-0470",
+    "seq": 470,
+    "ts": "2026-12-31T02:05:12.397Z",
+    "kind": "price-move",
+    "pair": "WETH/USDT",
+    "pool": "0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36",
+    "headline": "WETH/USDT rose 4.26% to 1638.66",
+    "body": "The WETH/USDT pool (fee tier 0.30%) rose from 1571.66 to 1638.66 USDT per WETH (+4.26%). Tick moved -202722 -> -202304. Pool: 0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36.",
+    "facts": {
+      "priceBefore": 1571.6574193007125,
+      "priceAfter": 1638.661077167182,
+      "changePct": 4.263248278131872,
+      "tickBefore": -202722,
+      "tickAfter": -202304
+    },
+    "hash": "0xe753f162f40ad6f782f879ab215ad987b694588479ad260e4128f9d08f417460"
+  },
+  {
+    "id": "brief-0471",
+    "seq": 471,
+    "ts": "2026-12-31T02:05:12.397Z",
+    "kind": "price-move",
+    "pair": "WETH/DAI",
+    "pool": "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8",
+    "headline": "WETH/DAI rose 4.16% to 1634.90",
+    "body": "The WETH/DAI pool (fee tier 0.30%) rose from 1569.64 to 1634.90 DAI per WETH (+4.16%). Tick moved -73590 -> -73998. Pool: 0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8.",
+    "facts": {
+      "priceBefore": 1569.6416605907996,
+      "priceAfter": 1634.8998878436764,
+      "changePct": 4.157523904425053,
+      "tickBefore": -73590,
+      "tickAfter": -73998
+    },
+    "hash": "0x09e5747aed2408c104685edebebaf9900fdad865d95ea7eefb74efb24ac281a5"
+  },
+  {
+    "id": "brief-0472",
+    "seq": 472,
+    "ts": "2026-12-31T02:05:12.397Z",
+    "kind": "liquidity-change",
+    "pair": "WETH/DAI",
+    "pool": "0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8",
+    "headline": "WETH/DAI liquidity shrank 15.18%",
+    "body": "Active liquidity in the WETH/DAI pool (fee tier 0.30%) shrank -15.18%, from 130289741653137086720197 to 110505681031532929569058 (raw in-range units). Pool: 0xC2e9F25Be6257c210d7Adf0D4Cd6E3E881ba25f8.",
+    "facts": {
+      "liquidityBefore": "130289741653137086720197",
+      "liquidityAfter": "110505681031532929569058",
+      "changePct": -15.184000000000001
+    },
+    "hash": "0x915a0c75fc88e8457a84debf5e7e2df81dd0542b3bc2d64122aed13d1daf269d"
   }
 ]
